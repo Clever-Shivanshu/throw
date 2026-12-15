@@ -4,6 +4,7 @@
 
 Fast, private, end-to-end encrypted peer-to-peer file sharing for Android. Transfer full-resolution photos, large videos (500 MB – 1 GB+), PDFs, and media links directly between phones with zero accounts and zero cloud file storage.
 
+note : Copyright (c) 2026 Shivanshu Bhashkar. All rights reserved
 ---
 
 ## Core Modes
