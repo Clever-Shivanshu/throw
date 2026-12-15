@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#05080F" />
+  <title>Receive on THROW</title>
+  <link rel="icon" href="/assets/logo.png" type="image/png" />
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at top center, rgba(29, 107, 255, 0.34), transparent 56%),
+        #05080F;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px;
+    }
+    .card {
+      width: 100%;
+      max-width: 450px;
+      background: #101622;
+      border: 1px solid #1E2A40;
+      border-radius: 28px;
+      padding: 30px 26px;
+      text-align: center;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+    }
+    .logoCircle {
+      width: 56px;
+      height: 56px;
+      border-radius: 28px;
+      background: #FFFFFF;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+    }
+    .logoCircle img { width: 100%; height: 100%; object-fit: contain; }
+    .kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      color: #6AA4FF;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 10px 0 8px;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      margin: 0 0 22px;
+      font-size: 14px;
+      color: #9CA9BF;
+      line-height: 1.55;
+    }
+    .codeBox {
+      padding: 18px 16px;
+      border-radius: 20px;
+      background: #182235;
+      border: 1px solid #24457F;
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      margin-bottom: 18px;
+      font-variant-numeric: tabular-nums;
+    }
+    .codeInput {
+      width: 100%;
+      padding: 16px;
+      border-radius: 18px;
+      background: #182235;
+      border: 1px solid #24457F;
+      color: #FFFFFF;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      text-align: center;
+      text-transform: uppercase;
+      outline: none;
+      margin-bottom: 18px;
+    }
+    .btnRow {
+      display: grid;
+      gap: 10px;
+    }
+    .cta {
+      display: block;
+      width: 100%;
+      padding: 15px 20px;
+      border-radius: 999px;
+      background: #1D6BFF;
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+    .secondary {
+      display: block;
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid #22304A;
+      color: #E2E8F5;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .hint {
+      margin: 18px 0 0;
+      font-size: 12px;
+      color: #70809C;
+      line-height: 1.55;
+    }
+    .backLink {
+      display: inline-block;
+      margin-top: 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #6AA4FF;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="logoCircle"><img src="/assets/logo.png" alt="THROW" /></div>
+    <div class="kicker">THROW Anywhere · End-to-End Encrypted</div>
+    <h1 id="heading">Ready to Receive</h1>
+    <p class="sub" id="subtitle">Open this link in the THROW Android app to connect peer-to-peer and download directly to your phone.</p>
+
+    <div id="codeDisplay" class="codeBox" hidden></div>
+    <input
+      id="codeInput"
+      class="codeInput"
+      type="text"
+      maxlength="9"
+      placeholder="WE4C-DCLW"
+      hidden
+      aria-label="Enter 8-character code"
+    />
+
+    <div class="btnRow">
+      <a class="cta" id="openAppBtn" href="throw://join">Open in THROW App</a>
+      <button class="secondary" id="copyBtn" type="button" hidden>Copy Code</button>
+    </div>
+
+    <p class="hint">If Android does not jump straight into THROW, tap <strong>Open in THROW App</strong> or open THROW → Far Away → Receive and paste the code.</p>
+    <a class="backLink" href="/">← Back to THROW</a>
+  </main>
+
+  <script>
+    (function () {
+      function parseCode() {
+        var params = new URLSearchParams(window.location.search);
+        var raw = params.get('code') || '';
+        if (!raw) {
+          var m = window.location.pathname.match(/\/join\/([^/?#]+)/i);
+          if (m && m[1]) raw = decodeURIComponent(m[1]);
+        }
+        var clean = raw.toUpperCase().replace(/[^A-HJ-NP-Z2-9]/g, '').slice(0, 8);
+        return clean.length === 8 ? clean.slice(0, 4) + '-' + clean.slice(4) : '';
+      }
+
+      var codeDisplay = document.getElementById('codeDisplay');
+      var codeInput = document.getElementById('codeInput');
+      var openAppBtn = document.getElementById('openAppBtn');
+      var copyBtn = document.getElementById('copyBtn');
+      var heading = document.getElementById('heading');
+
+      function applyCode(formatted) {
+        if (formatted) {
+          document.title = 'Receive on THROW · ' + formatted;
+          heading.textContent = 'Receive File';
+          codeDisplay.textContent = formatted;
+          codeDisplay.hidden = false;
+          codeInput.hidden = true;
+          copyBtn.hidden = false;
+          openAppBtn.href = 'throw://join/' + encodeURIComponent(formatted);
+        } else {
+          codeDisplay.hidden = true;
+          codeInput.hidden = false;
+          copyBtn.hidden = true;
+          openAppBtn.href = 'throw://join';
+        }
+      }
+
+      var activeCode = parseCode();
+      applyCode(activeCode);
+
+      codeInput.addEventListener('input', function () {
+        var clean = codeInput.value.toUpperCase().replace(/[^A-HJ-NP-Z2-9]/g, '').slice(0, 8);
+        var formatted = clean.length > 4 ? clean.slice(0, 4) + '-' + clean.slice(4) : clean;
+        codeInput.value = formatted;
+        openAppBtn.href = clean.length === 8
+          ? 'throw://join/' + encodeURIComponent(formatted)
+          : 'throw://join';
+      });
+
+      copyBtn.addEventListener('click', function () {
+        if (!activeCode) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(activeCode).then(function () {
+            copyBtn.textContent = 'Copied!';
+            setTimeout(function () { copyBtn.textContent = 'Copy Code'; }, 1800);
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

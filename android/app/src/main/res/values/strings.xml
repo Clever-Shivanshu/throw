@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">THROW</string>
+    <string name="accessibility_service_desc">Allows THROW to match the photo or video currently open in your Gallery against your local MediaStore when you perform the Grab gesture, so the full-quality original file can be shared offline. No screen data is recorded or uploaded.</string>
+</resources>

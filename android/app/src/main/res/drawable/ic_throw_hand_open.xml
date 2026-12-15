@@ -1,0 +1,10 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Open Palm: 5 spread extended fingers -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M19.5,9.5c-0.75,0 -1.35,0.6 -1.35,1.35v2.75h-0.4V5.1c0,-0.75 -0.6,-1.35 -1.35,-1.35s-1.35,0.6 -1.35,1.35v6.4h-0.4V2.85c0,-0.75 -0.6,-1.35 -1.35,-1.35s-1.35,0.6 -1.35,1.35v8.65h-0.4V4.6c0,-0.75 -0.6,-1.35 -1.35,-1.35S8.8,3.85 8.8,4.6v7.7h-0.4V8.8c0,-0.75 -0.6,-1.35 -1.35,-1.35S5.7,8.05 5.7,8.8v6.95c0,3.87 3.13,7 7,7h1.2c3.87,0 7,-3.13 7,-7v-4.9C20.9,10.1 20.25,9.5 19.5,9.5z" />
+</vector>

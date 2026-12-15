@@ -1,0 +1,18 @@
+{
+  "name": "throw-anywhere-signaling",
+  "version": "1.0.0",
+  "description": "Short-request REST WebRTC signaling backend for THROW Anywhere using MongoDB (Hostinger Managed Node.js compatible)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/signaling.test.js"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "mongodb": "^7.10.0"
+  }
+}

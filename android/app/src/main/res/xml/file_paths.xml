@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <external-path name="downloads_throw" path="Download/THROW/" />
+    <external-files-path name="external_files" path="." />
+    <files-path name="gesture_captures" path="gesture_captures/" />
+</paths>
